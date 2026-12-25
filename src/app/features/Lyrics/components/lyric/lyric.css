@@ -1,3 +1,7 @@
+:host {
+  display: block; /* needed so a screen resize or phone rotation re-fits the text */
+}
+
 .lyric-card {
   max-width: 800px;
   margin: 2rem auto;
@@ -43,37 +47,28 @@
 }
 
 .section-subtitle {
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
+  margin: 0 0 0.25rem;
   color: rgba(113, 113, 113, 0.87);
   font-weight: 800;
   font-variant-caps: all-small-caps;
 }
 
 .section-subtitle-chorus {
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
+  margin: 0 0 0.25rem;
   color: rgba(113, 113, 113, 0.87);
   font-style: italic;
   font-variant-caps: all-small-caps;
 }
 
 .section-divider {
-  margin: 1.5rem 0 0.75rem;
+  margin: 0 0 1rem;
   border-color: rgba(0, 0, 0, 0.1);
   border-width: thin;
 }
 
-.lyric-lines {
-  margin: 0.25rem 0;
-  line-height: 1.6;
-}
 
-.lyric-lines-chorus {
-  margin: 0.25rem 0;
-  line-height: 1.6;
-  font-style: italic;
-}
+
+
 
 .no-lyrics {
   text-align: center;
@@ -86,10 +81,36 @@
   color: rgba(0, 0, 0, 0.54);
 }
 
-.line-small {
-  line-height: 0.5;
+/* Lyrics: one even rhythm for every line, whatever its length.
+   Lines sit close together; space is only added between sections,
+   so the structure of the song reads at a glance. */
+.lyric-lines,
+.lyric-lines-chorus {
+  margin: 0.25rem 0 0;
+  /* Set by the component: the largest size where every line fits on one row,
+     adjusted by the user's "Taille du texte" setting */
+  font-size: var(--lyric-font-size, 17px);
+  line-height: 1.6;
 }
 
-.line-medium {
-  line-height: 1.5;
+.lyric-lines-chorus {
+  font-style: italic;
+  padding-inline-start: 1rem; /* chorus sits slightly in from the verses */
+  border-inline-start: 3px solid rgba(1, 104, 82, 0.25);
+}
+
+.lyric-line {
+  margin: 0 0 0.3rem;
+  /* A line too long for the screen wraps with a hanging indent,
+     so its continuation is not mistaken for a new line of the song */
+  padding-inline-start: 1.25em;
+  text-indent: -1.25em;
+}
+
+.lyric-line:last-child {
+  margin-bottom: 0;
+}
+
+.lyric-section + .lyric-section {
+  margin-top: 1.25rem;
 }

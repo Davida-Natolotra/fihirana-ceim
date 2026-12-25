@@ -32,23 +32,23 @@
             @if ($index > 0) {
               <mat-divider class="section-divider"></mat-divider>
             }
-            <h3
-              [class]="section.type === 'chorus' ? 'section-subtitle-chorus' : 'section-subtitle'"
-            >
-              <strong>{{ section.subtitle }} </strong>
-            </h3>
+            @if (section.subtitle?.trim()) {
+              <h3
+                [class]="section.type === 'chorus' ? 'section-subtitle-chorus' : 'section-subtitle'"
+              >
+                <strong>{{ section.subtitle }}</strong>
+              </h3>
+            }
             @if (section.type !== "chorus") {
               <div class="lyric-lines">
                 @for (line of section.lines; track $index) {
-                  <p [ngClass]="getHeightLine(line) ? 'line-medium' : 'line-small'"
-                     class="lyric-line mat-body-1">{{ line }}</p>
+                  <p class="lyric-line mat-body-1">{{ line }}</p>
                 }
               </div>
             } @else {
               <div class="lyric-lines-chorus">
                 @for (line of section.lines; track $index) {
-                  <p [ngClass]="getHeightLine(line) ? 'line-medium' : 'line-small'"
-                     class="lyric-line mat-body-1">{{ line }}</p>
+                  <p class="lyric-line mat-body-1">{{ line }}</p>
                 }
               </div>
             }

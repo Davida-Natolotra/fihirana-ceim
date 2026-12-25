@@ -37,3 +37,32 @@ body {
     line-height: 1.6;
   }
 }
+
+/* "Taille du texte" menu on the song page (menus are attached outside the component) */
+.text-size-menu .text-size-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  min-width: 180px;
+}
+
+.text-size-menu .text-size-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+.text-size-menu .text-size-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.text-size-menu .text-size-value {
+  min-width: 56px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}

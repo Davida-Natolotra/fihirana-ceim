@@ -30,7 +30,45 @@
   >
     <mat-icon>library_music</mat-icon>
   </button>
+
+  <button
+    [matMenuTriggerFor]="textSizeMenu"
+    aria-label="Taille du texte"
+    mat-fab
+  >
+    <mat-icon>format_size</mat-icon>
+  </button>
 </div>
+
+<mat-menu #textSizeMenu="matMenu" class="text-size-menu" xPosition="before">
+  <div (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()" class="text-size-panel">
+    <span class="text-size-title">Taille du texte</span>
+    <div class="text-size-controls">
+      <button
+        (click)="textSize.decrease()"
+        [disabled]="!textSize.canDecrease()"
+        aria-label="Réduire le texte"
+        mat-icon-button
+      >
+        <mat-icon>text_decrease</mat-icon>
+      </button>
+      <span aria-live="polite" class="text-size-value">
+        {{ textSize.isAuto() ? 'Auto' : textSize.percent() + ' %' }}
+      </span>
+      <button
+        (click)="textSize.increase()"
+        [disabled]="!textSize.canIncrease()"
+        aria-label="Agrandir le texte"
+        mat-icon-button
+      >
+        <mat-icon>text_increase</mat-icon>
+      </button>
+    </div>
+    <button (click)="textSize.reset()" [disabled]="textSize.isAuto()" class="text-size-reset" mat-button>
+      Taille automatique
+    </button>
+  </div>
+</mat-menu>
 
 
 <app-lyric

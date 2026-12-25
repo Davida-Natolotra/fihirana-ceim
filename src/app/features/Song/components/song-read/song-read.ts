@@ -8,6 +8,10 @@ import {ActivatedRoute} from '@angular/router';
 import {Lyric} from '../../../Lyrics/components/lyric/lyric';
 import {MatFabButton} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
+import {MatMenuModule} from '@angular/material/menu';
+import {MatTooltipModule} from '@angular/material/tooltip';
+import {MatButtonModule} from '@angular/material/button';
+import {LyricTextSizeService} from '../../../Lyrics/state/text-size/lyric-text-size.service';
 import {LyricInterface} from '../../../Lyrics/models/lyric.interface';
 import {ExtraLyricInterface} from '../../../Lyrics/models/extra-lyric.interface';
 import {MatDialog, MatDialogModule} from '@angular/material/dialog';
@@ -20,7 +24,7 @@ import {TitleState} from '../../../appbar/state/title.state';
 
 @Component({
   selector: 'app-song-read',
-  imports: [Lyric, MatIconModule, MatDialogModule, MatFabButton],
+  imports: [Lyric, MatIconModule, MatDialogModule, MatFabButton, MatMenuModule, MatTooltipModule, MatButtonModule],
   templateUrl: './song-read.html',
   styleUrl: './song-read.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +36,7 @@ export class SongRead implements OnInit {
   songService = inject(SongService);
   songApi = inject(SongfbApi)
   readonly dialog = inject(MatDialog);
+  readonly textSize = inject(LyricTextSizeService);
   appTitle = inject(TitleState)
   private destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
