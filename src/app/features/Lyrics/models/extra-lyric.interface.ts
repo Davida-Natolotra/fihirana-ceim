@@ -1,4 +1,4 @@
-import {LyricSection} from './lyric.interface';
+import {LyricSection, SongAudio} from './lyric.interface';
 
 export interface ExtraLyricInterface {
   id?: string; // Firestore document ID
@@ -10,4 +10,6 @@ export interface ExtraLyricInterface {
   createdAt?: Date;
   updatedAt?: Date;
   key?: string; // Musical key of the song
+  webLink?: string | null; // Link to the song on the web (YouTube, Spotify, Facebook...)
+  audio?: SongAudio | null; // Uploaded MP3 (one per song)
 }

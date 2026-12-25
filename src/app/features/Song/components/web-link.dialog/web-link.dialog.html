@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Lien web</h2>
+<form (ngSubmit)="submit()" [formGroup]="form">
+  <mat-dialog-content>
+    <p class="hint">YouTube, Spotify, Facebook, Instagram, TikTok, SoundCloud ou tout autre site.</p>
+    <mat-form-field appearance="outline" class="link-field">
+      <mat-label>Lien</mat-label>
+      @if (platform()?.svgIcon) {
+        <mat-icon [svgIcon]="platform()!.svgIcon!" class="prefix-icon" matPrefix></mat-icon>
+      } @else {
+        <mat-icon class="prefix-icon" matPrefix>{{ platform()?.icon ?? 'link' }}</mat-icon>
+      }
+      <input formControlName="link" inputmode="url" matInput placeholder="https://www.youtube.com/watch?v=..." type="url"/>
+      @if (form.controls.link.hasError('webLink')) {
+        <mat-error>Ce n'est pas une adresse web valide</mat-error>
+      } @else if (platform()) {
+        <mat-hint>{{ platform()!.label }}</mat-hint>
+      }
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    @if (data.webLink) {
+      <button (click)="remove()" class="remove" mat-button type="button">
+        <mat-icon>link_off</mat-icon>
+        Retirer
+      </button>
+    }
+    <span class="spacer"></span>
+    <button mat-button mat-dialog-close type="button">Annuler</button>
+    <button [disabled]="form.invalid || !form.controls.link.value?.trim()" mat-flat-button type="submit">
+      Enregistrer
+    </button>
+  </mat-dialog-actions>
+</form>

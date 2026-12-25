@@ -1,0 +1,22 @@
+.link-field {
+  width: 100%;
+  min-width: min(420px, 70vw);
+}
+
+.hint {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #666;
+}
+
+.prefix-icon {
+  margin: 0 8px 0 12px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.remove {
+  color: #b3261e;
+}

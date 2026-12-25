@@ -24,4 +24,12 @@ export interface LyricInterface {
   createdAt?: Date;
   updatedAt?: Date;
   key?: string; // Musical key of the song
+  webLink?: string | null; // Link to the song on the web (YouTube, Spotify, Facebook...)
+  audio?: SongAudio | null; // Uploaded MP3 (one per song)
+}
+
+export interface SongAudio {
+  id: string; // Document id in the "song-audio" collection (the file is stored there in chunks)
+  name: string; // Original file name, shown in the player
+  size: number; // Bytes
 }

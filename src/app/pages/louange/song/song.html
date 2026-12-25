@@ -1,4 +1,4 @@
-<div class="container">
+<div [class.has-audio]="!!songService.currentSong()?.audio?.id" class="container">
   <mat-card appearance="filled">
     <mat-card-header class="lyric-header">
       @if (!songService.currentSong().isExtra) {
@@ -12,7 +12,27 @@
         @if (songService.currentSong().key) {
           <i>Clé: {{ songService.currentSong().key }}</i>
         }
+        @if (webLink() && linkPlatform(); as p) {
+          <div class="web-link-row">
+            <a
+              [attr.aria-label]="'Ouvrir sur ' + p.label"
+              [href]="webLink()"
+              [matTooltip]="'Ouvrir sur ' + p.label"
+              class="web-link"
+              mat-icon-button
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              @if (p.svgIcon) {
+                <mat-icon [svgIcon]="p.svgIcon"></mat-icon>
+              } @else {
+                <mat-icon>{{ p.icon }}</mat-icon>
+              }
+            </a>
+          </div>
+        }
       </mat-card-subtitle>
+
 
     </mat-card-header>
   </mat-card>
@@ -44,3 +64,10 @@
     </button>
   </div>
 </div>
+
+@if (songService.currentSong()?.audio?.id) {
+  <app-audio-player
+    [audioId]="songService.currentSong().audio.id"
+    [name]="songService.currentSong().audio.name"
+  ></app-audio-player>
+}

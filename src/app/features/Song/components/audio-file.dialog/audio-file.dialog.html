@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>Fichier musique</h2>
+<mat-dialog-content>
+  @if (data.audio; as audio) {
+    <div class="current">
+      <mat-icon>music_note</mat-icon>
+      <span class="file-name">{{ audio.name }}</span>
+      @if (audio.size) {
+        <span class="size">{{ audio.size / 1048576 | number: '1.1-1' }} Mo</span>
+      }
+    </div>
+  }
+
+  <input #picker (change)="onFileSelected($event)" accept="audio/mpeg,.mp3" hidden type="file"/>
+  <button (click)="picker.click()" [disabled]="busy()" class="pick" mat-stroked-button type="button">
+    <mat-icon>upload_file</mat-icon>
+    {{ data.audio ? 'Remplacer par un MP3' : 'Choisir un MP3' }}
+  </button>
+  <p class="hint">MP3 uniquement, {{ maxSizeMb }} Mo maximum.</p>
+
+  @if (file(); as f) {
+    <div class="selected">
+      <mat-icon>audio_file</mat-icon>
+      <span class="file-name">{{ f.name }}</span>
+      <span class="size">{{ f.size / 1048576 | number: '1.1-1' }} Mo</span>
+    </div>
+  }
+
+  @if (progress() !== null) {
+    <mat-progress-bar [value]="progress()!" mode="determinate"></mat-progress-bar>
+    <p class="hint">Envoi… {{ progress()! | number: '1.0-0' }} %</p>
+  }
+
+  @if (error(); as e) {
+    <p class="error" role="alert">{{ e }}</p>
+  }
+</mat-dialog-content>
+<mat-dialog-actions>
+  @if (data.audio) {
+    <button (click)="remove()" [disabled]="busy()" class="remove" mat-button type="button">
+      <mat-icon>delete</mat-icon>
+      Supprimer
+    </button>
+  }
+  <span class="spacer"></span>
+  <button mat-button mat-dialog-close type="button">Annuler</button>
+  <button (click)="upload()" [disabled]="!file() || busy()" mat-flat-button type="button">
+    Envoyer
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,65 @@
+<div aria-label="Lecteur audio" class="player" role="region">
+  <audio
+    #audio
+    (ended)="onEnded()"
+    (loadedmetadata)="onLoadedMetadata()"
+    (pause)="playing.set(false)"
+    (play)="playing.set(true)"
+    (timeupdate)="onTimeUpdate()"
+    [src]="src() ?? ''"
+    preload="metadata"
+  ></audio>
+
+  <button
+    (click)="toggle()"
+    [attr.aria-label]="playing() ? 'Pause' : 'Lecture'"
+    [disabled]="loading() || failed()"
+    class="play"
+    mat-mini-fab
+  >
+    @if (loading()) {
+      <mat-progress-spinner diameter="20" mode="indeterminate"></mat-progress-spinner>
+    } @else {
+      <mat-icon>{{ playing() ? 'pause' : 'play_arrow' }}</mat-icon>
+    }
+  </button>
+
+  <div class="middle">
+    <div class="info">
+      <mat-icon class="note">music_note</mat-icon>
+      <span class="name">{{ name() }}</span>
+      <span class="time">
+        @if (failed()) {
+          Fichier introuvable
+        } @else {
+          {{ format(current()) }} / {{ format(duration()) }}
+        }
+      </span>
+    </div>
+    <mat-slider
+      [disabled]="loading() || failed() || !duration()"
+      [max]="duration() || 1"
+      aria-label="Position"
+      class="timeline"
+      min="0"
+      step="0.1"
+    >
+      <input
+        (dragEnd)="seek($event.value)"
+        (dragStart)="startSeek()"
+        (valueChange)="seek($event)"
+        [value]="current()"
+        matSliderThumb
+      />
+    </mat-slider>
+  </div>
+
+  <div class="volume">
+    <button (click)="toggleMute()" [attr.aria-label]="muted() ? 'Activer le son' : 'Couper le son'" mat-icon-button>
+      <mat-icon>{{ volumeIcon() }}</mat-icon>
+    </button>
+    <mat-slider aria-label="Volume" class="volume-slider" max="1" min="0" step="0.05">
+      <input (valueChange)="setVolume($event)" [value]="muted() ? 0 : volume()" matSliderThumb/>
+    </mat-slider>
+  </div>
+</div>

@@ -13,6 +13,8 @@ import {ExtraLyricInterface} from '../../../Lyrics/models/extra-lyric.interface'
 import {MatDialog, MatDialogModule} from '@angular/material/dialog';
 import {EditKeyDialog} from '../edit-key.dialog/edit-key.dialog';
 import {EditStructureDialog} from '../edit-structure.dialog/edit-structure.dialog';
+import {WebLinkDialog} from '../web-link.dialog/web-link.dialog';
+import {AudioFileDialog} from '../audio-file.dialog/audio-file.dialog';
 import {SongfbApi} from '../../api/songfb/songfb.api';
 import {TitleState} from '../../../appbar/state/title.state';
 
@@ -60,6 +62,19 @@ export class SongRead implements OnInit {
   editStructureDialog() {
     this.dialog.open(EditStructureDialog, {
       data: this.songService.currentSong() as LyricInterface | ExtraLyricInterface,
+    });
+  }
+
+  webLinkDialog() {
+    this.dialog.open(WebLinkDialog, {
+      data: this.songService.currentSong() as LyricInterface | ExtraLyricInterface,
+    });
+  }
+
+  audioFileDialog() {
+    this.dialog.open(AudioFileDialog, {
+      data: this.songService.currentSong() as LyricInterface | ExtraLyricInterface,
+      disableClose: true, // keep the dialog open while a file is uploading
     });
   }
 }
