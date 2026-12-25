@@ -1,7 +1,7 @@
 <div [class.has-audio]="!!songService.currentSong()?.audio?.id" class="container">
   <mat-card appearance="filled">
     <mat-card-header class="lyric-header">
-      @if (!songService.currentSong().isExtra) {
+      @if (!songService.songIsExtra() && songService.currentSong().songNumber) {
         <mat-card-title class="mat-subheading-2"
         >HIRA FAHA {{ songService.currentSong().songNumber || null }}
         </mat-card-title
