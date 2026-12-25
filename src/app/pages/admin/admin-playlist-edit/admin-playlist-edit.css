@@ -1,0 +1,41 @@
+.container.themed {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Faint illustration behind the playlist, mobile first.
+   The SVGs are portrait scenes (3:4) with every element framed inside and soft edges built in,
+   so the whole scene is shown: full card width on phones, a fixed size in the bottom right corner on larger screens. */
+.theme-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 100% auto;
+  opacity: 0.22;
+  transition: opacity 0.3s ease;
+}
+
+@media (min-width: 769px) {
+  .theme-bg {
+    background-size: 460px auto;
+  }
+}
+
+/* Phones: the scene is pinned to the bottom of the screen (it stays there while scrolling),
+   and the themed card reaches down to the bottom of the screen so the scene is always inside it. */
+@media (max-width: 768px) {
+  .container.themed {
+    box-sizing: border-box;
+    min-height: calc(100dvh - 56px); /* screen height minus the app bar */
+    margin-bottom: 0;
+    clip-path: inset(0 round 8px); /* clips the fixed scene to the card */
+  }
+
+  .theme-bg {
+    position: fixed;
+  }
+}

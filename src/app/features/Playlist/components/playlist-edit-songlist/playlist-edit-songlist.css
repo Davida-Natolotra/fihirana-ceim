@@ -9,7 +9,7 @@
 .example-list {
   border: solid 1px #ccc;
   min-height: 60px;
-  background: white;
+  background: #f2f2f2; /* same light grey as the song rows */
   border-radius: 4px;
   overflow: hidden;
   display: block;
@@ -25,7 +25,6 @@
   justify-content: space-between;
   box-sizing: border-box;
   cursor: move;
-  background: white;
   font-size: 14px;
   font-family: sans-serif;
 }
@@ -45,8 +44,9 @@
   transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
 }
 
-.example-box:last-child {
-  border: none;
+.example-box:last-child,
+.song-row:last-child {
+  border-bottom: none;
 }
 
 .example-list.cdk-drop-list-dragging .example-box:not(.cdk-drag-placeholder) {
@@ -101,4 +101,43 @@
 .lastModif {
   font-size: 12px;
   color: #919191;
+}
+
+/* Default background of a song list entry */
+.song-row {
+  background-color: #f2f2f2;
+  border-bottom: solid 1px #ddd;
+  border-left: 4px solid transparent;
+}
+
+/* Entries combined together: light lavender with a darker left border */
+.song-row.combined {
+  background-color: #ece6f7;
+  border-left-color: #8f7bc8;
+}
+
+.element-title {
+  /* Structure elements (pl-elements): bold small caps */
+  font-weight: bold;
+  font-variant: small-caps;
+}
+
+.combine-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+/* With a background theme, the list lets the illustration show through slightly */
+:host(.themed) .example-list {
+  background: rgba(242, 242, 242, 0.72);
+}
+
+:host(.themed) .song-row {
+  background-color: transparent;
+}
+
+:host(.themed) .song-row.combined {
+  background-color: rgba(236, 230, 247, 0.85);
 }

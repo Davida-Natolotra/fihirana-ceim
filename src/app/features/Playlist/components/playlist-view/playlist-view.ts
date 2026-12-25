@@ -1,10 +1,12 @@
 import {
   Component,
+  DestroyRef,
   inject,
   OnInit,
   signal,
   WritableSignal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PlaylistsService } from '../../state/playlists/playlists.service';
 import { PlaylistInterface } from '../../models/playlist.interface';
@@ -61,12 +63,15 @@ export class PlaylistView implements OnInit {
   private route = inject(ActivatedRoute);
   playlist_id = this.route.snapshot.paramMap.get('id');
   private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
 
   ngOnInit() {
     this.isLoading.set(true);
     this.error.set(null);
-
-    this.playlistsfbService.getPlaylistLive(this.playlist_id!).subscribe({
+    this.playlistsfbService
+      .getPlaylistLive(this.playlist_id!)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
       next: (playlist) => {
         this.currentPlaylist.set(playlist);
         this.playlistsService.setCurrentPlaylist(playlist);

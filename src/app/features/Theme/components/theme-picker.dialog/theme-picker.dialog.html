@@ -1,0 +1,32 @@
+<h2 mat-dialog-title>Thème du culte</h2>
+<mat-dialog-content>
+  <div class="theme-grid">
+    <button
+      (click)="select(null)"
+      [attr.aria-pressed]="!data.current"
+      [class.selected]="!data.current"
+      class="theme-tile"
+      type="button"
+    >
+      <span class="thumb none">
+        <mat-icon>block</mat-icon>
+      </span>
+      <span class="label">Aucun</span>
+    </button>
+    @for (theme of themes; track theme.id) {
+      <button
+        (click)="select(theme.id)"
+        [attr.aria-pressed]="data.current === theme.id"
+        [class.selected]="data.current === theme.id"
+        class="theme-tile"
+        type="button"
+      >
+        <img [src]="theme.image" alt="" class="thumb"/>
+        <span class="label">{{ theme.label }}</span>
+      </button>
+    }
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close type="button">Fermer</button>
+</mat-dialog-actions>

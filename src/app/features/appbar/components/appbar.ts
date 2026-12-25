@@ -1,11 +1,14 @@
-import {Component, inject} from '@angular/core';
+import {Component, computed, inject} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
+import {MatDialog} from '@angular/material/dialog';
+import {MatTooltipModule} from '@angular/material/tooltip';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 // Angular Material Imports
 import {MatMenuModule} from '@angular/material/menu';
 import {CommonModule} from '@angular/common';
-import {ActivatedRoute, Router} from '@angular/router'; // For routerLink and navigation
+import {ActivatedRoute, NavigationEnd, Router} from '@angular/router'; // For routerLink and navigation
 import {MatDividerModule} from '@angular/material/divider'; // For mat-divider in menu
 // Services
 import {AuthService} from '../../../services/auth/auth.service';
@@ -13,10 +16,11 @@ import {Notification} from '../../../services/notification/notification.service'
 
 // RxJS
 import {Observable} from 'rxjs';
-import {map} from 'rxjs/operators';
+import {filter, map} from 'rxjs/operators';
 import {User} from '@angular/fire/auth';
 import {PlaylistsService} from '../../Playlist/state/playlists/playlists.service';
 import {TitleState} from '../state/title.state';
+import {ThemePickerDialog, ThemePickerData} from '../../Theme/components/theme-picker.dialog/theme-picker.dialog';
 
 @Component({
   selector: 'app-appbar',
@@ -27,6 +31,7 @@ import {TitleState} from '../state/title.state';
     CommonModule,
     MatMenuModule,
     MatDividerModule,
+    MatTooltipModule,
   ],
   templateUrl: './appbar.html',
   styleUrl: './appbar.css',
@@ -37,6 +42,24 @@ export class Appbar {
   Playlist = inject(PlaylistsService);
 
   appTitle = inject(TitleState);
+
+  private dialog = inject(MatDialog);
+
+  // Current URL, kept up to date on every navigation (the app bar lives outside the router outlet)
+  private currentUrl = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+    ),
+    {initialValue: this.router.url},
+  );
+
+  // The playlist shown on the current page, once it is loaded (theme button is only shown there)
+  themeablePlaylist = computed(() => {
+    const match = /^\/playlist(?:-edit)?\/([^/?#]+)/.exec(this.currentUrl());
+    const playlist = this.Playlist.currentPlaylist();
+    return match && playlist?.id === match[1] ? playlist : null;
+  });
 
   url_playlist: boolean = false;
 
@@ -69,6 +92,16 @@ export class Appbar {
     } else {
       this.Playlist.setIsPlaylist(false);
     }
+  }
+
+  openThemePicker() {
+    const playlist = this.themeablePlaylist();
+    if (!playlist) return;
+    this.dialog.open<ThemePickerDialog, ThemePickerData>(ThemePickerDialog, {
+      data: {playlistId: playlist.id, current: playlist.theme},
+      width: '640px',
+      maxWidth: '95vw',
+    });
   }
 
   goBack() {

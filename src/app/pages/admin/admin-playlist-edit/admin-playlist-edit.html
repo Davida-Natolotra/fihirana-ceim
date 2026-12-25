@@ -1,3 +1,6 @@
-<div class="container">
-  <app-playlist-edit-songlist></app-playlist-edit-songlist>
+<div [class.themed]="!!theme()" class="container">
+  @if (theme(); as t) {
+    <div [style.background-image]="'url(' + t.image + ')'" aria-hidden="true" class="theme-bg"></div>
+  }
+  <app-playlist-edit-songlist [class.themed]="!!theme()"></app-playlist-edit-songlist>
 </div>

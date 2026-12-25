@@ -2,7 +2,7 @@
   <h3>{{ playlistsService.currentPlaylist()?.name }}</h3>
   @if (!isLocked) {
     <mat-slide-toggle
-      (change)="isEditing = $event.checked"
+      (change)="setEditing($event.checked)"
       [checked]="isEditing"
       class="example-margin"
     >
@@ -13,36 +13,56 @@
 <p class="lastModif">Dernière
   modification: {{ getFormattedDate(playlistsService.currentPlaylist()?.updatedAt) | date:'dd/MM/yyyy - HH:mm':'':'fr-FR' }}</p>
 @if (isEditing) {
+  <div class="combine-actions">
+    <button (click)="combine()" [disabled]="selected().size < 2" mat-stroked-button>
+      <mat-icon>link</mat-icon>
+      Combiner
+    </button>
+    <button (click)="uncombine()" [disabled]="selected().size < 2" mat-stroked-button>
+      <mat-icon>link_off</mat-icon>
+      Décombiner
+    </button>
+  </div>
   <mat-action-list
     (cdkDropListDropped)="drop($event)"
-    [cdkDropListData]="playlistsService.currentPlaylist()!.songs"
+    [cdkDropListData]="(playlistsService.currentPlaylist()?.songs ?? [])"
     cdkDropList
     class="example-list"
   >
-    @for (song of playlistsService.currentPlaylist()!.songs; track song.id) {
+    @for (song of (playlistsService.currentPlaylist()?.songs ?? []); track $index; let i = $index) {
 
-      <mat-list-item cdkDrag class="example-box" mat-list-item>
+      <mat-list-item
+        [class.combined]="!!song.groupId"
+        [style.background-color]="rowBackground(song)"
+        cdkDrag
+        class="example-box song-row"
+        mat-list-item
+      >
         <div class="song-container">
           <div class="song-left">
             <button
-              (click)="editSonglistService.removeSong(song.id,playlist_id)"
-              aria-label="Close"
+              (click)="removeSong(i)"
+              aria-label="Retirer"
               mat-icon-button
             >
               <mat-icon>close</mat-icon>
             </button>
 
-            <span class="song-title">{{ getTruncatedTitle(song.title) }}</span>
+            <span
+              [class.element-title]="song.isElement"
+              [style.color]="song.isElement ? song.color : null"
+              class="song-title"
+            >{{ getTruncatedTitle(song.title) }}</span>
           </div>
           <div class="song-right">
-            <span class="song-key">{{ song.key }}</span>
-            <button
-              (click)="openSongRead(song.id,song.isExtra)"
-              aria-label="Play"
-              mat-icon-button
-            >
-              <mat-icon>play_arrow</mat-icon>
-            </button>
+            @if (!song.isElement) {
+              <span class="song-key">{{ song.key }}</span>
+            }
+            <mat-checkbox
+              (change)="toggleSelected(i, $event.checked)"
+              [checked]="isSelected(i)"
+              aria-label="Sélectionner"
+            ></mat-checkbox>
           </div>
         </div>
       </mat-list-item>
@@ -51,22 +71,33 @@
   </mat-action-list>
 } @else {
   <mat-action-list class="example-list">
-    @for (song of playlistsService.currentPlaylist()!.songs; track song.id) {
+    @for (song of (playlistsService.currentPlaylist()?.songs ?? []); track $index) {
 
-      <mat-list-item mat-list-item>
+      <mat-list-item
+        [class.combined]="!!song.groupId"
+        [style.background-color]="rowBackground(song)"
+        class="song-row"
+        mat-list-item
+      >
         <div class="song-container">
           <div class="song-left">
-            <span class="song-title">{{ getTruncatedTitle(song.title) }}</span>
+            <span
+              [class.element-title]="song.isElement"
+              [style.color]="song.isElement ? song.color : null"
+              class="song-title"
+            >{{ getTruncatedTitle(song.title) }}</span>
           </div>
           <div class="song-right">
-            <span class="song-key">{{ song.key }}</span>
-            <button
-              (click)="openSongRead(song.id,song.isExtra)"
-              aria-label="Play"
-              mat-icon-button
-            >
-              <mat-icon>play_arrow</mat-icon>
-            </button>
+            @if (!song.isElement) {
+              <span class="song-key">{{ song.key }}</span>
+              <button
+                (click)="openSongRead(song.id,song.isExtra)"
+                aria-label="Play"
+                mat-icon-button
+              >
+                <mat-icon>play_arrow</mat-icon>
+              </button>
+            }
           </div>
         </div>
       </mat-list-item>
@@ -98,6 +129,10 @@
             [isExtra]="true"
             [lyrics]="extraLyricService.extraLyricSig()"
           ></app-drag-lists>
+        </mat-tab>
+        <mat-tab label="Structure">
+          <br/>
+          <app-pl-element-list [playlistId]="playlist_id"></app-pl-element-list>
         </mat-tab>
       </mat-tab-group>
     }

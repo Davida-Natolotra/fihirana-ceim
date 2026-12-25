@@ -1,0 +1,49 @@
+<form (ngSubmit)="create()" class="create-row">
+  <mat-form-field appearance="outline" class="type-field" subscriptSizing="dynamic">
+    <mat-label>Nouvel élément</mat-label>
+    <input [(ngModel)]="newType" matInput name="newType" placeholder="ex: Vavaka"/>
+  </mat-form-field>
+  <input [(ngModel)]="newColor" aria-label="Couleur" class="color-input" name="newColor" type="color"/>
+  <button [disabled]="!newType.trim()" mat-flat-button type="submit">
+    <mat-icon>add</mat-icon>
+    Créer
+  </button>
+</form>
+
+<div class="element-list">
+  @for (element of plElementService.plElementsSig(); track element.id) {
+    <div
+      class="element-row"
+      [style.background-color]="lightShade(element.color)"
+    >
+      @if (editingId === element.id) {
+        <mat-form-field appearance="outline" class="type-field" subscriptSizing="dynamic">
+          <input (keyup.enter)="saveEdit(element)" [(ngModel)]="editType" aria-label="Nom" matInput/>
+        </mat-form-field>
+        <input [(ngModel)]="editColor" aria-label="Couleur" class="color-input" type="color"/>
+        <span class="spacer"></span>
+        <button (click)="saveEdit(element)" [disabled]="!editType.trim()" aria-label="Enregistrer" mat-icon-button>
+          <mat-icon>check</mat-icon>
+        </button>
+        <button (click)="cancelEdit()" aria-label="Annuler" mat-icon-button>
+          <mat-icon>close</mat-icon>
+        </button>
+      } @else {
+        <span [style.color]="element.color" class="element-type">{{ element.type }}</span>
+        <span class="spacer"></span>
+        <button (click)="startEdit(element)" aria-label="Modifier" mat-icon-button>
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button (click)="remove(element)" aria-label="Supprimer" mat-icon-button>
+          <mat-icon>delete</mat-icon>
+        </button>
+        <button (click)="addToPlaylist(element)" aria-label="Ajouter à la playlist" mat-icon-button
+                matTooltip="Ajouter à la playlist">
+          <mat-icon>add</mat-icon>
+        </button>
+      }
+    </div>
+  } @empty {
+    <p class="empty">Aucun élément pour le moment.</p>
+  }
+</div>

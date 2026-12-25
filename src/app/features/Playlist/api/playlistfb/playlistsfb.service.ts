@@ -65,6 +65,25 @@ export class PlaylistsfbService {
     );
   }
 
+  // Only writes the theme, so the song list is left untouched
+  setPlaylistTheme(id: string, theme: string | null): Observable<void> {
+    const playlistDoc = doc(this.firestore, 'playlists', id);
+    return from(
+      setDoc(
+        playlistDoc,
+        {theme, updatedAt: new Date(), updatedBy: this.deviceIdService.devId()},
+        {merge: true}
+      )
+        .then(() => {
+          this.notifications.showSuccess('Thème mis à jour');
+        })
+        .catch((error) => {
+          this.notifications.showError(`Erreur lors du changement de thème: ${error.message}`);
+          throw error;
+        })
+    );
+  }
+
   getPlaylistLive(playlistId: string): Observable<PlaylistInterface | null> {
     const playlistDocRef = doc(this.firestore, `playlists/${playlistId}`);
 
@@ -77,6 +96,17 @@ export class PlaylistsfbService {
 
         // 2. Map the songs array to an array of Lyric document Observables
         const songDetailStreams$ = playlist.songs.map((song: Song) => {
+          if (song.isElement) {
+            // Structure element: keep its name and color in sync with the pl-elements collection
+            const elementDocRef = doc(this.firestore, `pl-elements/${song.id}`);
+            return docData(elementDocRef).pipe(
+              map((elementData) => ({
+                ...song,
+                title: elementData?.['type'] ?? song.title,
+                color: elementData?.['color'] ?? song.color,
+              })),
+            );
+          }
           let lyricDocRef;
           if (song.isExtra) {
             // If it's an extra song, fetch from extra_lyrics collection

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="fy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.4" stop-color="#fff"/></linearGradient>
+    <linearGradient id="fx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.12" stop-color="#fff"/></linearGradient>
+    <mask id="my"><rect width="600" height="800" fill="url(#fy)"/></mask>
+    <mask id="mx"><rect width="600" height="800" fill="url(#fx)"/></mask>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf1e2"/><stop offset="1" stop-color="#efdcc0"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#fff8e6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b88d36"/><stop offset="0.45" stop-color="#e3c068"/><stop offset="1" stop-color="#a8802f"/></linearGradient>
+  </defs>
+  <g mask="url(#mx)"><g mask="url(#my)">
+    <rect width="600" height="800" fill="url(#bg)"/>
+    <circle cx="380" cy="520" r="200" fill="url(#glow)"/>
+    <rect x="0" y="646" width="600" height="154" fill="#b0845b"/>
+    <rect x="0" y="634" width="600" height="16" fill="#946b45"/>
+    <g stroke="#c9a15a" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M140 634 Q130 540 150 440"/><path d="M168 634 Q178 540 200 460"/><path d="M115 634 Q98 560 104 480"/>
+    </g>
+    <g fill="#d9b468">
+      <ellipse cx="150" cy="442" rx="8" ry="16" transform="rotate(10 150 442)"/>
+      <ellipse cx="140" cy="466" rx="7" ry="14" transform="rotate(-25 140 466)"/>
+      <ellipse cx="160" cy="470" rx="7" ry="14" transform="rotate(35 160 470)"/>
+      <ellipse cx="200" cy="462" rx="8" ry="16" transform="rotate(20 200 462)"/>
+      <ellipse cx="190" cy="486" rx="7" ry="14" transform="rotate(-15 190 486)"/>
+      <ellipse cx="210" cy="490" rx="7" ry="14" transform="rotate(45 210 490)"/>
+      <ellipse cx="104" cy="482" rx="8" ry="16" transform="rotate(-5 104 482)"/>
+      <ellipse cx="94" cy="506" rx="7" ry="14" transform="rotate(-35 94 506)"/>
+      <ellipse cx="114" cy="508" rx="7" ry="14" transform="rotate(25 114 508)"/>
+    </g>
+    <ellipse cx="215" cy="612" rx="95" ry="38" fill="#d9a35f"/>
+    <ellipse cx="215" cy="602" rx="84" ry="27" fill="#e6b877"/>
+    <g stroke="#b97f3d" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M160 598 q12 -14 24 0"/><path d="M203 594 q12 -14 24 0"/><path d="M246 598 q12 -14 24 0"/>
+    </g>
+    <path d="M320 460 Q320 562 380 572 Q440 562 440 460 Z" fill="url(#gold)"/>
+    <ellipse cx="380" cy="460" rx="60" ry="10" fill="#7a1f3d"/>
+    <ellipse cx="380" cy="460" rx="60" ry="10" fill="none" stroke="#a8802f" stroke-width="4"/>
+    <rect x="372" y="570" width="16" height="54" fill="url(#gold)"/>
+    <ellipse cx="380" cy="594" rx="14" ry="6" fill="#b88d36"/>
+    <ellipse cx="380" cy="630" rx="50" ry="11" fill="url(#gold)"/>
+    <g fill="#7b4f8a">
+      <circle cx="490" cy="586" r="14"/><circle cx="515" cy="586" r="14"/><circle cx="540" cy="586" r="14"/>
+      <circle cx="502" cy="608" r="14"/><circle cx="528" cy="608" r="14"/>
+      <circle cx="515" cy="628" r="14"/>
+    </g>
+    <g fill="#94639f"><circle cx="485" cy="581" r="4"/><circle cx="510" cy="581" r="4"/><circle cx="535" cy="581" r="4"/></g>
+    <path d="M514 570 q2 -18 13 -27" stroke="#6d5236" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M527 545 q32 -16 52 6 q-27 12 -52 -6 z" fill="#86a95f"/>
+  </g></g>
+</svg>

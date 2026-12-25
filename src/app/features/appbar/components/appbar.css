@@ -46,3 +46,7 @@
 .menu-icon {
   color: lightgray;
 }
+
+.theme-button {
+  color: var(--mat-sys-primary);
+}

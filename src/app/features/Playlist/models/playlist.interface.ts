@@ -9,6 +9,7 @@ export interface PlaylistInterface {
   updatedAt?: Timestamp;
   isRemoved?: boolean;
   updatedBy?: string;
+  theme?: string | null; // Background theme id (see features/Theme/data/themes.ts)
 }
 
 export interface Song {
@@ -17,4 +18,7 @@ export interface Song {
   key?: string;
   title: string;
   structure?: string
+  isElement?: boolean; // true when the entry is a structure element (pl-elements), not a song
+  color?: string; // Element color (hex), only for structure elements
+  groupId?: string; // Entries sharing the same groupId are combined together
 }

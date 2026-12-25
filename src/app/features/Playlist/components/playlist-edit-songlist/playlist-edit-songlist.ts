@@ -26,6 +26,9 @@ import {DatePipe} from '@angular/common';
 import {Timestamp} from '@angular/fire/firestore';
 import {Lyricsfb} from '../../../Lyrics/api/lyricsfb/lyricsfb.service';
 import {ExtrafbService} from '../../../Lyrics/api/extralyricfb/extrafb.service';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {PlElementList} from '../../../PlElement/components/pl-element-list/pl-element-list';
+import {lightShade} from '../../../../shared/color-shade.fn';
 
 @Component({
   selector: 'app-playlist-edit-songlist',
@@ -44,6 +47,8 @@ import {ExtrafbService} from '../../../Lyrics/api/extralyricfb/extrafb.service';
     DragLists,
     MatProgressSpinnerModule,
     DatePipe,
+    MatCheckboxModule,
+    PlElementList,
   ],
   templateUrl: './playlist-edit-songlist.html',
   styleUrl: './playlist-edit-songlist.css',
@@ -59,6 +64,8 @@ export class PlaylistEditSonglist implements OnInit {
   currentPlaylist: WritableSignal<PlaylistInterface | null> = signal(null);
   error: WritableSignal<string | null> = signal(null);
   isEditing: Boolean = false;
+  // Positions of the checked entries in the song list (edit mode)
+  selected = signal<Set<number>>(new Set());
   isLocked: Boolean = false;
   playlistsfbService = inject(PlaylistsfbService);
   songService = inject(SongService);
@@ -74,7 +81,6 @@ export class PlaylistEditSonglist implements OnInit {
   ngOnInit() {
     this.isLoading.set(true);
     this.error.set(null);
-
     this.lyricsfbService.getLyrics()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((lyrics) => this.lyricService.lyricsSig.set(lyrics));
@@ -104,7 +110,56 @@ export class PlaylistEditSonglist implements OnInit {
     return date instanceof Timestamp ? date.toDate() : date;
   }
 
+  setEditing(isEditing: boolean) {
+    this.isEditing = isEditing;
+    this.clearSelection();
+  }
+
+  isSelected(index: number): boolean {
+    return this.selected().has(index);
+  }
+
+  toggleSelected(index: number, checked: boolean) {
+    const next = new Set(this.selected());
+    if (checked) {
+      next.add(index);
+    } else {
+      next.delete(index);
+    }
+    this.selected.set(next);
+  }
+
+  clearSelection() {
+    this.selected.set(new Set());
+  }
+
+  combine() {
+    if (this.selected().size < 2) return;
+    this.editSonglistService.combine(this.selected(), this.playlist_id);
+    this.clearSelection();
+  }
+
+  uncombine() {
+    if (this.selected().size < 2) return;
+    this.editSonglistService.uncombine(this.selected(), this.playlist_id);
+    this.clearSelection();
+  }
+
+  removeSong(index: number) {
+    this.editSonglistService.removeSong(index, this.playlist_id);
+    this.clearSelection();
+  }
+
+  // Combined entries get the lavender shade, elements their own light shade, songs the default grey
+  rowBackground(song: Song): string | null {
+    if (song.groupId) return null; // handled by the .combined class
+    if (song.isElement) return lightShade(song.color);
+    return null; // default grey from the stylesheet
+  }
+
   drop(event: CdkDragDrop<Song[], any, any>) {
+    // Positions change when the list is reordered, so the selection no longer applies
+    this.clearSelection();
     if (event.previousContainer === event.container) {
       moveItemInArray(
         event.container.data,

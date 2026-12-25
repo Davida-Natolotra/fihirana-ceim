@@ -8,6 +8,17 @@
   <h4 class="navbar-brand">{{ getTruncatedTitle(appTitle.appTitle()) }}</h4>
 
   <span class="spacer"></span>
+  @if (themeablePlaylist()) {
+    <button
+      (click)="openThemePicker()"
+      aria-label="Choisir le thème du culte"
+      class="theme-button"
+      matIconButton
+      matTooltip="Thème du culte"
+    >
+      <mat-icon>palette</mat-icon>
+    </button>
+  }
   <!--  <button [matMenuTriggerFor]="menu" aria-label="Menu" matIconButton>-->
   <!--    <mat-icon class="menu-icon">more_vert</mat-icon>-->
   <!--  </button>-->

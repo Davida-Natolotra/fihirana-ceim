@@ -1,4 +1,5 @@
-import {ChangeDetectionStrategy, Component, inject, OnInit,} from '@angular/core';
+import {ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit,} from '@angular/core';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 
 import {PlaylistsService} from '../../../Playlist/state/playlists/playlists.service';
 import {PlaylistsfbService} from '../../../Playlist/api/playlistfb/playlistsfb.service';
@@ -30,6 +31,7 @@ export class SongRead implements OnInit {
   songApi = inject(SongfbApi)
   readonly dialog = inject(MatDialog);
   appTitle = inject(TitleState)
+  private destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
   id = this.route.snapshot.paramMap.get('id');
   extra = this.route.snapshot.url.some((segment) =>
@@ -40,6 +42,7 @@ export class SongRead implements OnInit {
     if (this.id) {
       this.songApi
         .fetchSong({songId: this.id, isExtra: this.extra})
+        .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe((song) => {
           this.songService.setCurrentSong(song);
           this.appTitle.setAppTitle(song.title)
